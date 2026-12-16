@@ -1,3 +1,113 @@
+python-urllib3 (2.8.0-2) unstable; urgency=medium
+
+  * Team upload.
+  * Pass server_hostname in test_start_closed_socket (closes: #1149756).
+
+ -- Colin Watson <cjwatson@debian.org>  Mon, 05 Oct 2026 22:43:33 +0100
+
+python-urllib3 (2.8.0-1) unstable; urgency=medium
+
+  * Team upload.
+  * New upstream release:
+    - GHSA-8988-9cw3-xx77: The TLS configuration for HTTPS proxies could be
+      ignored or overridden.
+    - GHSA-vxq7-64xx-v4gw: HTTPResponse.stream() and read_chunked() could
+      buffer a chunk-size line of unbounded length in memory.
+    - GHSA-gh4c-6fx4-qh6g: Chunked Deflate streaming could enter an infinite
+      loop.
+  * Drop python3-backports.zstd build/test-dependencies.
+  * Skip tests that fail due to recent changes in Python.
+
+ -- Colin Watson <cjwatson@debian.org>  Sun, 20 Sep 2026 14:30:46 +0100
+
+python-urllib3 (2.7.0-3) unstable; urgency=medium
+
+  * Team upload.
+  * Replace deprecated pyOpenSSL X509.get_subject and Context.set_passwd_cb
+    methods (closes: #1142214).
+
+ -- Colin Watson <cjwatson@debian.org>  Tue, 21 Jul 2026 10:09:40 +0100
+
+python-urllib3 (2.7.0-2) unstable; urgency=medium
+
+  * Team upload.
+  * Salsa CI: test nocheck profile
+  * Mark python3-h2 build-dep as <!nocheck>
+  * Rewrite d/watch in v5 format
+  * Update standards version to 4.7.4, no changes needed.
+  * Set upstream metadata fields: Documentation.
+
+ -- Alexandre Detiste <tchet@debian.org>  Sun, 12 Jul 2026 17:23:46 +0200
+
+python-urllib3 (2.7.0-1) unstable; urgency=medium
+
+  * Team upload.
+  * New upstream release:
+    - CVE-2026-44432, CVE-2026-9375: Decompression-bomb safeguards bypassed
+      in parts of the streaming API (closes: #1136654, #1140427).
+    - GHSA-qccp-gfcp-xxvc: Sensitive headers forwarded across origins in
+      proxied low-level redirects.
+  * Don't parameterize tests using non-Collection iterables
+    (Closes: #1140932).
+
+ -- Colin Watson <cjwatson@debian.org>  Sun, 28 Jun 2026 17:48:21 +0100
+
+python-urllib3 (2.6.3-2) unstable; urgency=medium
+
+  * Team upload.
+  * Add python3-supported-min alternative for backports.zstd (see #1130913).
+
+ -- Colin Watson <cjwatson@debian.org>  Wed, 18 Mar 2026 12:38:29 +0000
+
+python-urllib3 (2.6.3-1) unstable; urgency=medium
+
+  * Team upload.
+  * New upstream release:
+    - CVE-2025-66471: Fixed a security issue where streaming API could
+      improperly handle highly compressed HTTP content ("decompression
+      bombs") leading to excessive resource consumption even when a small
+      amount of data was requested.  Reading small chunks of compressed data
+      is safer and much more efficient now (closes: #1122029).
+    - Fixed HTTPResponse.read_chunked() to properly handle leftover data in
+      the decoder's buffer when reading compressed chunked responses
+      (closes: #1122743).
+  * Bump Build-Depends/Suggests on python3-brotli to >= 1.2.0 to improve the
+    fix for CVE-2025-66418.
+
+ -- Colin Watson <cjwatson@debian.org>  Fri, 06 Feb 2026 00:37:49 +0000
+
+python-urllib3 (2.5.0-2) unstable; urgency=medium
+
+  * Team upload.
+
+  [ Salvatore Bonaccorso ]
+  * Fix security issue where decompression-bomb safeguards of the
+    streaming API were bypassed when HTTP redirects were followed.
+    (CVE-2026-21441) (Closes: #1125062)
+
+  [ Santiago Vila ]
+  * Drop debian/.gitignore, dpkg-buildpackage dislikes it.
+  * d/control: Drop "Rules-Requires-Root: no" (default).
+  * d/control: Drop "Priority: optional" (default).
+  * d/control: Update standards-version.
+
+ -- Santiago Vila <sanvila@debian.org>  Sat, 10 Jan 2026 18:20:00 +0100
+
+python-urllib3 (2.5.0-1.1) unstable; urgency=medium
+
+  * Non-maintainer upload.
+  * Unbounded number of links in the decompression chain (CVE-2025-66418)
+    (Closes: #1122030)
+
+ -- Salvatore Bonaccorso <carnil@debian.org>  Sat, 03 Jan 2026 20:00:44 +0100
+
+python-urllib3 (2.5.0-1) unstable; urgency=medium
+
+  * Team upload.
+  * New upstream release.
+
+ -- Colin Watson <cjwatson@debian.org>  Mon, 18 Aug 2025 11:19:44 +0100
+
 python-urllib3 (2.3.0-3+pexip25u5+deb13u2) pexip-trixie; urgency=medium
 
   * New upstream release
