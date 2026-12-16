@@ -1,0 +1,12 @@
+Fix XFAIL tests because we have the fix for CVE-2026-1502
+--- python-urllib3.orig/test/with_dummyserver/test_connection.py
++++ python-urllib3/test/with_dummyserver/test_connection.py
+@@ -21,6 +21,8 @@ _MISSING_TUNNEL_CONTROL_CHAR_FIX = (
+     # 3.14 before 3.14.5 missing fix (no ported implementation for this version)
+     or (sys.version_info[:2] == (3, 14) and sys.version_info[2] < 5)
+ )
++# As of python 3.13.5-2+deb13u3, we have the fix for CVE-2026-1502
++_MISSING_TUNNEL_CONTROL_CHAR_FIX = False
+ 
+ 
+ @pytest.fixture()

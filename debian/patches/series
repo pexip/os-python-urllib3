@@ -2,3 +2,5 @@ test_http2_probe_blocked_per_thread-requires_network.patch
 test-start-closed-socket-server-hostname.patch
 
 pexip-skip-localhost-dot.patch
+pexip-fix-classifiers.patch
+pexip-python-tunnel-ctrl-char-fix.patch
